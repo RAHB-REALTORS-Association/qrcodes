@@ -9,6 +9,8 @@ Your selected type, field entries, and output options are remembered on this dev
 ### Link
 Encodes a website address. If you leave out the scheme, `https://` is added automatically. Scanners open the page in a browser.
 
+The address is encoded exactly as you type it — scheme and host casing are preserved. That is deliberate: QR codes pack uppercase-only text more compactly (alphanumeric mode) than mixed-case text (byte mode), so an all-caps URL like `HTTP://CAOR.CA/HOME` produces a smaller code than its lowercase equivalent. URL schemes and hosts are case-insensitive, so the link works either way.
+
 ### Text
 Encodes any text verbatim, including line breaks. Longer text produces a denser (harder to scan) code, so keep it short.
 
@@ -51,7 +53,7 @@ Times are *floating*: the event is created at that wall-clock time in the scanne
 - **Copy image** — puts the PNG on your clipboard for pasting into chats and docs (where the browser allows it).
 - **Print** — prints just the QR code, centered.
 
-The **Encoded payload** disclosure shows the exact string encoded in the code — useful for debugging scanners or reusing the payload elsewhere.
+The **Encoded payload** disclosure shows the exact string encoded in the code — useful for debugging scanners or reusing the payload elsewhere. The caption under the code reports the QR version, module count, and encoding mode: numeric and alphanumeric modes pack characters more densely than byte mode, which is why two URLs of similar length can produce different-sized codes.
 
 ## Troubleshooting
 

@@ -462,6 +462,22 @@ let rendered = null;
 function encodeQr(payload) {
     return qrcodegen.QrCode.encodeText(payload, ECC_LEVELS[state.ecc]);
 }
+/**
+ * Names the QR encoding mode a payload will be encoded in. Mirrors what
+ * `encodeText` does internally (a single mode chosen for the whole payload),
+ * so the caption always matches the rendered code.
+ */
+function encodingModeLabel(payload) {
+    const segs = qrcodegen.QrSegment.makeSegments(payload);
+    if (segs.length > 1)
+        return "mixed";
+    const mode = segs[0].mode;
+    if (mode === qrcodegen.QrSegment.Mode.NUMERIC)
+        return "numeric";
+    if (mode === qrcodegen.QrSegment.Mode.ALPHANUMERIC)
+        return "alphanumeric";
+    return "byte";
+}
 function modulePath(qr) {
     let path = "";
     for (let y = 0; y < qr.size; y += 1) {
@@ -544,7 +560,7 @@ function update() {
     payloadDetails.hidden = false;
     qrCaption.textContent =
         `${typeLabel(type)} · version ${qr.version} · ${qr.size}×${qr.size} modules · ` +
-            `error correction ${state.ecc}`;
+            `${encodingModeLabel(result.payload)} mode · error correction ${state.ecc}`;
     payloadText.textContent = result.payload;
     setStatus("success", "Ready", "Scan-tested patterns — download, copy, or print.");
 }
