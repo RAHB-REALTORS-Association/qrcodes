@@ -8,7 +8,7 @@
 // - Static assets: stale-while-revalidate.
 // - Bump CACHE_NAME whenever precached assets change to force old caches out.
 
-const CACHE_NAME = "qr-code-generator-cache-v5";
+const CACHE_NAME = "qr-code-generator-cache-v6";
 
 const PRECACHE_URLS = [
 	"./",

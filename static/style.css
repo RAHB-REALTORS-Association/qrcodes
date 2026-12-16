@@ -187,6 +187,30 @@ a:hover {
 	border: 1px solid rgb(255 255 255 / 25%);
 }
 
+.topbar-right {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.topbar-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: var(--radius-control);
+	color: inherit;
+	opacity: 0.8;
+	transition: opacity 0.12s ease, background-color 0.12s ease;
+}
+
+.topbar-link:hover {
+	opacity: 1;
+	color: inherit;
+	background-color: rgb(255 255 255 / 12%);
+}
+
 /* ---------- Page layout (§5.4 spacing) ---------- */
 
 .page {
@@ -698,22 +722,6 @@ select.field-control {
 	transform: translateY(0);
 }
 
-/* ---------- Footer ---------- */
-
-.footer {
-	border-top: 1px solid var(--border);
-	padding: var(--space-5);
-	text-align: center;
-	font-size: 0.75rem;
-	color: var(--muted);
-	background-color: var(--surface);
-}
-
-.footer p {
-	max-width: 1120px;
-	margin: 0 auto;
-}
-
 /* ---------- Noscript ---------- */
 
 .noscript {
@@ -771,7 +779,6 @@ select.field-control {
 
 @media print {
 	.topbar,
-	.footer,
 	.hint,
 	.status,
 	.actions,

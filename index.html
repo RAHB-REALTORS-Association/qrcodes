@@ -34,6 +34,7 @@
 		<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
 		<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 		<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/></symbol>
+		<symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
 	</svg>
 
 	<header class="topbar">
@@ -42,9 +43,14 @@
 				<svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#i-qr"/></svg>
 				<span class="brand-name">QR Code Generator</span>
 			</span>
-			<span class="net-badge" id="netBadge" hidden>
-				<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
-				Offline — the generator still works
+			<span class="topbar-right">
+				<span class="net-badge" id="netBadge" hidden>
+					<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
+					Offline — the generator still works
+				</span>
+				<a class="topbar-link" href="https://github.com/RAHB-REALTORS-Association/qrcodes" aria-label="View the source on GitHub" target="_blank" rel="noopener">
+					<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
+				</a>
 			</span>
 		</div>
 	</header>
@@ -134,9 +140,7 @@
 		</div>
 	</main>
 
-	<footer class="footer">
-		<p><a href="https://github.com/RAHB-REALTORS-Association/qrcodes">View the source on GitHub</a></p>
-	</footer>
+
 
 	<div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
