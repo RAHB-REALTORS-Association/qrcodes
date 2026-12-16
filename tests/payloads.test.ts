@@ -9,9 +9,25 @@ test("url: bare domain normalizes to https", () => {
 	assert.equal(result.payload, "https://example.com/listings");
 });
 
-test("url: explicit http scheme is preserved", () => {
+test("url: explicit scheme is preserved as typed", () => {
 	const result = buildQrPayload("url", { url: "http://example.com" });
-	assert.equal(result.payload, "http://example.com/");
+	assert.equal(result.payload, "http://example.com");
+});
+
+test("url: typed casing is preserved for compact alphanumeric encoding", () => {
+	const caps = buildQrPayload("url", { url: "HTTP://CAOR.CA/HOME" });
+	assert.deepEqual(caps.errors, []);
+	assert.equal(caps.payload, "HTTP://CAOR.CA/HOME");
+	const mixed = buildQrPayload("url", { url: "Http://Caor.Ca/Home" });
+	assert.equal(mixed.payload, "Http://Caor.Ca/Home");
+	const bare = buildQrPayload("url", { url: "CAOR.CA/HOME" });
+	assert.equal(bare.payload, "https://CAOR.CA/HOME");
+});
+
+test("url: valid non-http URLs are rejected", () => {
+	const bad = buildQrPayload("url", { url: "javascript:alert(1)" });
+	assert.equal(bad.payload, "");
+	assert.equal(bad.errors[0]?.field, "url");
 });
 
 test("url: empty and invalid inputs are rejected", () => {

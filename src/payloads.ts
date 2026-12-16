@@ -82,7 +82,16 @@ function escapeStructuredText(value: string): string {
 		.replace(/\r\n|\r|\n/g, "\\n");
 }
 
-/** Normalizes a user-entered URL to an absolute http(s) URL, or null. */
+/**
+ * Normalizes a user-entered URL to an absolute http(s) URL, or null.
+ *
+ * The URL is returned as typed (only `https://` is prepended when no scheme
+ * is given) instead of via `URL.href`, because the WHATWG parser lowercases
+ * scheme and host — and a single lowercase character pushes the whole payload
+ * from the compact alphanumeric QR encoding mode into byte mode, producing a
+ * larger code. Scheme and host are case-insensitive per RFC 3986, so the
+ * preserved spelling still resolves to the same site.
+ */
 function normalizeHttpUrl(raw: string): string | null {
 	let candidate = raw;
 	if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(candidate)) {
@@ -91,7 +100,7 @@ function normalizeHttpUrl(raw: string): string | null {
 	try {
 		const parsed = new URL(candidate);
 		if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
-		return parsed.href;
+		return candidate;
 	} catch {
 		return null;
 	}
