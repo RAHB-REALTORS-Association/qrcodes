@@ -169,21 +169,10 @@ a:hover {
 	stroke-linejoin: round;
 }
 
-.brand-text {
-	display: flex;
-	flex-direction: column;
-	line-height: 1.2;
-}
-
 .brand-name {
 	font-size: 1rem;
 	font-weight: 650;
 	letter-spacing: -0.01em;
-}
-
-.brand-org {
-	font-size: 0.75rem;
-	color: rgb(255 255 255 / 70%);
 }
 
 .net-badge {
@@ -764,10 +753,6 @@ select.field-control {
 
 	.type-grid {
 		grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-	}
-
-	.brand-org {
-		display: none;
 	}
 }
 
