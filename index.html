@@ -1,215 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta content="IE=edge" http-equiv="X-UA-Compatible" />
-        <meta content="width=device-width, initial-scale=1" name="viewport" />
-        <link rel="manifest" href="manifest.json?v=202310211730">
-        <title>QR Code Generator</title>
-        <link rel="icon" type="image/png" sizes="16x16" href="static/favicon-16x16.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="static/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="48x48" href="static/favicon-48x48.png">
-        <link rel="apple-touch-icon" sizes="180x180" href="static/apple-touch-icon-180x180.png">
-        <link rel="icon" type="image/png" sizes="192x192" href="static/android-chrome-192x192.png">
-        <link rel="icon" type="image/png" sizes="512x512" href="static/android-chrome-512x512.png">
-        <meta name="theme-color" content="#212529">
-        <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-        <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" referrerpolicy="no-referrer" />
-        <link href="static/style.css?v=202310212056" rel="stylesheet" />
-        <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-        <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
-        <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/jquery.qrcode@1.0.3/jquery.qrcode.min.js"></script>
-    </head>
-    <body>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="./"><span aria-hidden="true" class="fas fa-qrcode"></span>
-                    <span aria-hidden="true" class="fas fa-cogs"></span> QR Codes</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav"  aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="https://github.com/RAHB-REALTORS-Association/qrcodes" target="_blank" rel="noopener noreferrer">
-                                <span aria-hidden="true" class="fab fa-github"></span> GitHub
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-        <div class="container">
-            <div class="container bg-light p-5 my-3 rounded text-center">
-                <img src="static/qrcodes.png" alt="QR Codes" width="64px" />
-                <p class="lead">
-                    A simple QR code generator supporting URL, Email, SMS, WiFi, Geotag, vCard and vCal.
-                </p>
-            </div>
-            <form class="mt-2" id="qrForm">
-                <div class="d-flex flex-wrap justify-content-center mb-3" id="qrTypeBtnGroup">
-                    <button type="button" class="btn btn-primary btn-lg m-2" data-qrtype="URL"><i class="fas fa-globe"></i> URL</button>
-                    <button type="button" class="btn btn-secondary btn-lg m-2" data-qrtype="Text"><i class="fas fa-font"></i> Text</button>
-                    <button type="button" class="btn btn-secondary btn-lg m-2" data-qrtype="Email"><i class="fas fa-envelope"></i> Email</button>
-                    <button type="button" class="btn btn-secondary btn-lg m-2" data-qrtype="SMS"><i class="fas fa-mobile"></i> SMS</button>
-                    <button type="button" class="btn btn-secondary btn-lg m-2" data-qrtype="WiFi"><i class="fas fa-wifi"></i> WiFi</button>
-                    <button type="button" class="btn btn-secondary btn-lg m-2" data-qrtype="Geotag"><i class="fas fa-map-marker-alt"></i> Geo</button>
-                    <button type="button" class="btn btn-secondary btn-lg m-2" data-qrtype="vCard"><i class="fas fa-address-card"></i> vCard</button>
-                    <button type="button" class="btn btn-secondary btn-lg m-2" data-qrtype="vCalendar"><i class="fas fa-calendar-alt"></i> vCal</button>
-                </div>
-                <div class="container-narrow">
-                    <div id="urlDiv" class="mb-3">
-                        <input class="form-control btn-lg" id="url" name="url" type="text" placeholder="Enter URL" />
-                    </div>
-                    <div id="textDiv" style="display: none">
-                        <textarea class="form-control btn-lg mb-3" id="plainText" name="plainText" placeholder="Text"></textarea>
-                    </div>
-                    <div id="emailDiv" style="display: none">
-                        <div class="mb-3">
-                            <input class="form-control btn-lg" id="emailTo" name="emailTo" type="text" placeholder="To:" />
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control btn-lg" id="emailSubject" name="emailSubject" type="text" placeholder="Subject" />
-                        </div>
-                        <div class="mb-3">
-                            <textarea class="form-control btn-lg" id="emailBody" name="emailBody" placeholder="Body"></textarea>
-                        </div>
-                    </div>
-                    <div id="smsDiv" style="display: none">
-                        <div class="mb-3">
-                            <input class="form-control btn-lg" id="smsNumber" name="smsNumber" type="text" placeholder="Number" />
-                        </div>
-                        <div class="mb-3">
-                            <textarea class="form-control btn-lg" id="smsMessage" name="smsMessage" placeholder="Message"></textarea>
-                        </div>
-                    </div>
-                    <div id="wifiDiv" style="display: none">
-                        <div class="mb-3">
-                            <input class="form-control btn-lg" id="ssid" name="ssid" type="text" placeholder="SSID" />
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control btn-lg" id="password" name="password" type="text" placeholder="Password" />
-                        </div>
-                        <div class="mb-3">
-                            <select class="form-select btn-lg" id="networkType" name="networkType">
-                                <option value="WPA">WPA/WPA2</option>
-                                <option value="WEP">WEP</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div id="geotagDiv" style="display: none;">
-                        <div class="mb-3">
-                            <input class="form-control btn-lg" id="latitude" name="latitude" type="text" placeholder="Latitude" />
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control btn-lg" id="longitude" name="longitude" type="text" placeholder="Longitude" />
-                        </div>
-                    </div>
-                    <div id="vCardDiv" style="display: none;">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="firstName" name="firstName" type="text" placeholder="First Name" />
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="lastName" name="lastName" type="text" placeholder="Last Name" />
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control" id="email" name="email" type="text" placeholder="Email" autocomplete="email" />
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="phone" name="phone" type="text" placeholder="Phone" autocomplete="tel" />
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="mobile" name="mobile" type="text" placeholder="Mobile" />
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control" id="street" name="street" type="text" placeholder="Street" />
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="city" name="city" type="text" placeholder="City" />
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="state" name="state" type="text" placeholder="State" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="zip" name="zip" type="text" placeholder="Zip" />
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="country" name="country" type="text" placeholder="Country" autocomplete="country" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="company" name="company" type="text" placeholder="Company" autocomplete="organization" />
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="jobTitle" name="jobTitle" type="text" placeholder="Job Title" />
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control" id="website" name="website" type="text" placeholder="Website" />
-                        </div>
-                    </div>
-                    <div id="vCalendarDiv" style="display: none;">
-                        <div class="mb-2">
-                            <input class="form-control" id="eventName" name="eventName" type="text" placeholder="Event Name" />
-                        </div>
-                        <div class="row">
-                            <label class="col-md-12 mb-1 ms-1" for="startDate">Start:</label>
-                            <div class="col-md-6 mb-2">
-                                <input class="form-control" id="startDate" name="startDate" type="date" placeholder="Start Date" />
-                            </div>
-                            <div class="col-md-6 mb-2">
-                                <input class="form-control" id="startTime" name="startTime" type="time" placeholder="Start Time" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <label class="col-md-12 mb-1 ms-1" for="endDate">End:</label>
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="endDate" name="endDate" type="date" placeholder="End Date" />
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <input class="form-control" id="endTime" name="endTime" type="time" placeholder="End Time" />
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control" id="timezone" name="timezone" type="text" placeholder="Timezone" />
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control" id="organizer" name="organizer" type="text" placeholder="Organizer" />
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control" id="location" name="location" type="text" placeholder="Location" />
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control" id="eventUrl" name="eventUrl" type="text" placeholder="URL" />
-                        </div>
-                        <div class="mb-3">
-                            <input class="form-control" id="description" name="description" type="text" placeholder="Description" />
-                        </div>
-                    </div>
-                    <div class="d-flex mt-4">
-                        <button class="btn btn-primary btn-lg ms-auto btn-generate" onclick="generateQRCode()" type="button">
-                            Generate QR <i class="fas fa-qrcode"></i>
-                        </button>
-                    </div>
-                </div>
-            </form>
-            <div id="qrcode" class="my-4 d-flex justify-content-center container-narrow"></div>
-            <!-- Scroll to Top Button -->
-            <div class="scroll-to-top position-fixed bottom-0 end-0 me-4 mb-5">
-                <a id="scrollToTopButton" class="js-scroll-trigger d-block text-center text-white rounded-circle p-2 fade-out">
-                    <i class="fas fa-angle-up fa-2x"></i>
-                </a>
-            </div>  
-        </div>
-        <script src="static/generator.js?v=202310212056"></script>
-    </body>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>QR Code Generator — RAHB REALTORS Association</title>
+	<meta name="description" content="Generate QR codes for links, text, email, phone, SMS, WiFi, locations, contacts, and calendar events. Works entirely in your browser, even offline.">
+	<meta name="theme-color" content="#17294a">
+	<meta name="color-scheme" content="light">
+	<link rel="manifest" href="manifest.json">
+	<link rel="icon" type="image/png" sizes="16x16" href="static/favicon-16x16.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="static/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="48x48" href="static/favicon-48x48.png">
+	<link rel="apple-touch-icon" href="static/apple-touch-icon-180x180.png">
+	<link rel="stylesheet" href="static/style.css">
+	<script defer src="static/js/vendor/qrcodegen.js"></script>
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to main content</a>
+
+	<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+		<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19.5 14H21v1.5M14 19.5h1.5V21H14zM18.5 18.5H21V21h-2.5z"/></symbol>
+		<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+		<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></symbol>
+		<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+		<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+		<symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+		<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></symbol>
+		<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+		<symbol id="i-contact" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16c.7-1.4 1.9-2.1 3.5-2.1S11.3 14.6 12 16"/><path d="M14.5 9H19M14.5 13H19"/></symbol>
+		<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+		<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+		<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+		<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+		<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+		<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/></symbol>
+		<symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+	</svg>
+
+	<header class="topbar">
+		<div class="topbar-inner">
+			<span class="brand">
+				<svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#i-qr"/></svg>
+				<span class="brand-name">QR Code Generator</span>
+			</span>
+			<span class="topbar-right">
+				<span class="net-badge" id="netBadge" hidden>
+					<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
+					Offline — the generator still works
+				</span>
+				<a class="topbar-link" href="https://github.com/RAHB-REALTORS-Association/qrcodes" aria-label="View the source on GitHub" target="_blank" rel="noopener">
+					<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
+				</a>
+			</span>
+		</div>
+	</header>
+
+	<main id="main" tabindex="-1">
+		<div class="page">
+			<section class="hint" id="hintCard" aria-label="Getting started" hidden>
+				<p class="hint-text"><strong>How this works:</strong> pick a QR code type, fill in the fields, and the code updates as you type. Download a PNG or SVG, copy the image, or print it. Everything happens in your browser.</p>
+				<button type="button" class="hint-close" id="hintClose">
+					<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+					<span class="visually-hidden">Dismiss the getting started tip</span>
+				</button>
+			</section>
+
+			<div class="workspace">
+				<section class="card" aria-labelledby="buildHeading">
+					<h1 class="card-title" id="buildHeading">Create a QR code</h1>
+					<form id="qrForm" novalidate>
+						<fieldset class="type-fieldset">
+							<legend class="fieldset-legend">QR code type</legend>
+							<div class="type-grid" id="typeGrid"><!-- rendered by main.ts --></div>
+						</fieldset>
+						<div id="typeFields"><!-- fieldsets rendered by main.ts --></div>
+						<fieldset class="options-fieldset">
+							<legend class="fieldset-legend">Output options</legend>
+							<div class="options-grid">
+								<div class="field">
+									<label class="field-label" for="eccSelect">Error correction</label>
+									<select class="field-control" id="eccSelect">
+										<option value="low">Low — ~7% damage</option>
+										<option value="medium" selected>Medium — ~15% damage (recommended)</option>
+										<option value="quartile">Quartile — ~25% damage</option>
+										<option value="high">High — ~30% damage</option>
+									</select>
+									<p class="field-hint">Higher levels keep codes scannable when printed small or partially covered.</p>
+								</div>
+								<div class="field">
+									<label class="field-label" for="pngSizeSelect">PNG download size</label>
+									<select class="field-control" id="pngSizeSelect">
+										<option value="256">256 px</option>
+										<option value="512" selected>512 px</option>
+										<option value="1024">1024 px</option>
+										<option value="2048">2048 px</option>
+									</select>
+									<p class="field-hint">Rendered at the next larger whole-pixel scale.</p>
+								</div>
+							</div>
+						</fieldset>
+					</form>
+				</section>
+
+				<section class="card preview-card" aria-labelledby="previewHeading">
+					<h2 class="card-title" id="previewHeading">Preview</h2>
+					<p class="status" id="status" role="status"><span class="badge badge-neutral" id="statusBadge">Waiting</span> <span id="statusText">Fill in the fields to generate the code.</span></p>
+					<div class="empty-state" id="emptyState">
+						<svg class="empty-icon" aria-hidden="true" focusable="false"><use href="#i-qr"/></svg>
+						<p id="emptyText">Your QR code will appear here.</p>
+					</div>
+					<figure class="qr-figure" id="qrFigure" hidden>
+						<div class="qr-mount" id="qrMount"></div>
+						<figcaption class="qr-caption" id="qrCaption"></figcaption>
+					</figure>
+					<div class="actions" id="exportActions" hidden>
+						<button type="button" class="btn btn-primary" id="downloadPngBtn">
+							<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+							Download PNG
+						</button>
+						<button type="button" class="btn btn-secondary" id="downloadSvgBtn">
+							<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+							Download SVG
+						</button>
+						<button type="button" class="btn btn-secondary" id="copyImageBtn">
+							<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+							Copy image
+						</button>
+						<button type="button" class="btn btn-subtle" id="printBtn">
+							<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-print"/></svg>
+							Print
+						</button>
+					</div>
+					<details class="payload-details" id="payloadDetails" hidden>
+						<summary>Encoded payload</summary>
+						<pre class="payload-pre"><code id="payloadText"></code></pre>
+					</details>
+				</section>
+			</div>
+		</div>
+	</main>
+
+
+
+	<div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+	<noscript>
+		<div class="noscript">This QR code generator needs JavaScript to run. Please enable JavaScript and reload the page.</div>
+	</noscript>
+
+	<script type="module" src="static/js/main.js"></script>
+</body>
 </html>
